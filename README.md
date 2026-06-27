@@ -1,4 +1,4 @@
-# ofx-converter
+# OFX to QIF and CSV Converter
 
 Convert OFX bank statement files to QIF for import into [Manager.io](https://www.manager.io).
 
