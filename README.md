@@ -68,3 +68,7 @@ options:
 ## Supported account types
 
 Only bank accounts (`!Type:Bank`) are supported. Credit card and investment account types are not handled.
+
+## License
+
+See [LICENSE.md](LICENSE.md).
