@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ofx-converter"
+dynamic = ["version"]
+description = "Convert bank statements between OFX, QIF and CSV"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ofxparse>=0.21"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+ofx-convert = "ofx_convert.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ofx_convert.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["ofx_convert*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

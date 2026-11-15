@@ -1,2 +1,0 @@
-ofxparse>=0.21
-beautifulsoup4>=4.12
