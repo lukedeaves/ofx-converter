@@ -164,8 +164,34 @@ Bank (current and savings), credit card and cash. Investment accounts are not su
 ## Development
 
 ```bash
-pip install -e '.[test]'
-pytest
+make dev     # pip install -e '.[dev]'
+make test
+```
+
+### Building and releasing
+
+Bump `__version__` in `ofx_convert/__init__.py`, then from the repo root:
+
+```bash
+make build         # runs the tests, builds dist/*.tar.gz and dist/*.whl, checks them
+make publish-test  # upload to TestPyPI
+make publish       # upload to PyPI
+```
+
+Uploads use twine, which reads credentials from `~/.pypirc` or prompts (username `__token__`, password your API token). Set `PYTHON=.venv/bin/python` to use a specific interpreter.
+
+### Using it as a library
+
+The package is installed as `ofx-converter` and imported as `ofx_convert`:
+
+```python
+from pathlib import Path
+import ofx_convert as oc
+
+path = Path("statement.ofx")
+data = path.read_bytes()
+statements = [oc.sort_statement(s) for s in oc.choose_reader(path, data).read(data, str(path), oc.ReadOptions())]
+qif = oc.render(oc.WRITERS["qif"], statements, oc.WriteOptions(date_format="%d/%m/%Y"))
 ```
 
 Input and output formats are pluggable. A reader lives in `ofx_convert/readers/` and a writer in `ofx_convert/writers/`. Each converts to or from the shared `NormalizedTransaction` and `Statement` model in `ofx_convert/model.py`. Register a new format in that package's `__init__.py`.
